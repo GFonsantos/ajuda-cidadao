@@ -24,7 +24,7 @@ Interface calma e institucional com busca unificada por linguagem natural. O cid
 Arquitetura 100% client-side. Nenhum dado sensível sai do dispositivo do usuário, garantindo soberania total sobre informações pessoais.
 
 <div align="center">
-  <img src="assets/icons/image2.png" alt="Seção de privacidade da página Sobre em modo retrato" width="60%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 1rem 0;">
+  <img src="assets/icons/image2.png" alt="Seção de privacidade da página Sobre em modo retrato" width="30%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 1rem 0;">
   <p><em>Card Privacy-by-Design: transparência técnica e processamento local</em></p>
 </div>
 
