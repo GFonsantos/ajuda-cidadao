@@ -63,7 +63,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function iniciarLeitura() {
         if (!elTexto) return;
         const textoOriginal = elTexto.textContent;
-        const textoLimpo = textoOriginal.replace(/\[.*?\]/g, ' ').replace(/\s+/g, ' ').trim();
+        const textoLimpo = textoOriginal
+            .replace(/\[.*?\]/g, ' ')
+            .replace(/_{2,}/g, '... ')
+            .replace(/\s*\(a\)/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
         if (textoLimpo.length < 10) { if(elStatus) elStatus.textContent = 'Aguarde o documento carregar...'; return; }
         synth.cancel();
         const fala = new SpeechSynthesisUtterance(textoLimpo);
