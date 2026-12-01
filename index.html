@@ -94,10 +94,21 @@
             <h1>Resolva problemas do dia a dia com documentos prontos e gratuitos.</h1>
             <p>Sem cadastro, sem login e sem guardar seus dados pessoais. Encontre o modelo que você precisa, preencha e protocole.</p>
             
-            <div class="busca-container">
+            <div class="busca-container busca-lupa">
                 <label for="campo-busca" class="sr-only">O que você precisa resolver?</label>
-                <input type="text" id="campo-busca" placeholder="Ex: falta de remédio, buraco na rua, conta de luz...">
-                <button type="button" aria-label="Buscar">Buscar</button>
+                <input 
+                    type="text" 
+                    id="campo-busca" 
+                    placeholder="Ex: falta de remédio, buraco na rua..."
+                    autocomplete="off"
+                >
+                <button type="button" aria-label="Buscar documentos">
+                    <!-- Ícone SVG de Lupa (R6: Sem emojis) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
             </div>
             
             <div class="selo-privacidade">

@@ -230,14 +230,66 @@
   }
 
   /* Botão Voltar no Mobile */
-  .triagem-voltar {
-    margin-left: 0;       /* Remove o alinhamento à direita */
-    width: 100%;          /* Botão de largura total (Fitts's Law) */
-    text-align: center;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 1rem;
-    margin-top: 2rem;
+    .triagem-voltar {
+      margin-left: 0;       /* Remove o alinhamento à direita */
+      width: 100%;          /* Botão de largura total (Fitts's Law) */
+      text-align: center;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
   }
-}
+
+  /* =========================================
+     ALTO CONTRASTE — TRIAGEM
+     ========================================= */
+  body.alto-contraste .container-triagem {
+    background-color: var(--cor-fundo-caixa);
+    border-color: var(--cor-borda);
+  }
+
+  body.alto-contraste .triagem-pergunta {
+    color: var(--cor-texto);
+  }
+
+  body.alto-contraste .btn-grid {
+    background-color: var(--cor-fundo-caixa);
+    border-color: var(--cor-borda);
+  }
+
+  body.alto-contraste .btn-grid-icone {
+    background-color: var(--cor-fundo-caixa);
+    color: var(--cor-texto-leve);
+  }
+
+  body.alto-contraste .btn-grid-conteudo h4 {
+    color: var(--cor-texto);
+  }
+
+  body.alto-contraste .btn-grid-conteudo p {
+    color: var(--cor-texto-leve);
+  }
+
+  body.alto-contraste .btn-lista {
+    border-bottom-color: var(--cor-borda);
+  }
+
+  body.alto-contraste .btn-lista-texto h4 {
+    color: var(--cor-texto);
+  }
+
+  body.alto-contraste .btn-lista-texto p {
+    color: var(--cor-texto-leve);
+  }
+
+  body.alto-contraste .btn-lista-seta {
+    color: var(--cor-texto-leve);
+  }
+
+  body.alto-contraste .triagem-voltar {
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+    background-color: var(--cor-fundo-caixa);
+  }

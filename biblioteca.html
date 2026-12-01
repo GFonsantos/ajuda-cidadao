@@ -83,12 +83,23 @@
     <main class="container">
         <!-- ÁREA DE CONTROLES: BUSCA + FILTROS -->
         <div class="area-controles no-print">
-            <div class="busca-container">
+            <div class="busca-container busca-lupa">
                 <label for="campo-busca" class="sr-only">Buscar modelos por palavra-chave</label>
-                <input type="text" id="campo-busca" placeholder="Buscar modelos (ex: falta de remédio, buraco, conta de luz...)">
-                                <button type="button" aria-label="Buscar">Buscar</button>
-                            </div>
-
+                <input 
+                    type="text" 
+                    id="campo-busca" 
+                    placeholder="Ex: falta de remédio, buraco, conta de luz..."
+                    autocomplete="off"
+                >
+                <button type="button" aria-label="Buscar modelos">
+                    <!-- Ícone SVG de Lupa (R6) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+            
             <div class="filtros-categoria">
                 <button type="button" class="filtro-btn ativo" data-cat="todos">Todos</button>
                 <button type="button" class="filtro-btn" data-cat="Saúde Pública">Saúde</button>

@@ -1,346 +1,428 @@
 /* ================================================================
    HOME — ESTILOS DA PÁGINA INICIAL
    
-   O que faz: Dá o visual de destaque (Hero) e organiza as grades
-              de categorias e atalhos da página index.html.
+   O que faz: Visual do Hero (com ilustração), grades de categorias,
+              seção "Como Funciona" e busca com ícone de lupa.
    Depende de: variaveis.css, layout.css, componentes.css
    Mexe em: index.html
    ================================================================ */
 
-.hero {
-  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-escura) 100%);
-  color: white;
-  padding: var(--espaco-grande) var(--espaco-medio);
-  text-align: center;
-}
-
-.hero h1 {
-  color: white;
-  font-size: 2rem;
-  max-width: 800px;
-  margin: 0 auto var(--espaco-medio) auto;
-}
-
-.hero p {
-  font-size: 1.125rem;
-  max-width: 600px;
-  margin: 0 auto;
-  opacity: 0.9;
-}
-
-.secao-titulo {
-  text-align: left;
-  /* Adiciona o max-width e o margin auto para alinhar com os cards */
-  max-width: 1200px;
-  margin: var(--espaco-grande) auto var(--espaco-medio) auto;
-  /* Adiciona o padding lateral para o texto não colar na borda no celular */
-  padding: 0 var(--espaco-medio) var(--espaco-pequeno) var(--espaco-medio);
-  font-size: 1.5rem;
-  border-bottom: 2px solid var(--cor-borda);
-  color: var(--cor-texto);
-}
-
-/* Grades de Categorias e Atalhos */
-.grid-categorias, .grid-atalhos {
-  display: grid;
-  grid-template-columns: 1fr; /* Mobile: 1 coluna */
-  gap: var(--espaco-medio);
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--espaco-medio);
-}
-
-@media (min-width: 768px) {
-  .grid-categorias { grid-template-columns: repeat(2, 1fr); }
-  .grid-atalhos { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (min-width: 992px) {
-  .grid-categorias { grid-template-columns: repeat(4, 1fr); }
-}
-
-/* ================================================================
-   NOVAS SEÇÕES DA HOME (Privacidade, Como Funciona, Ajuda)
-   ================================================================ */
-
-/* Selo de Privacidade no Hero */
-.selo-privacidade {
-  display: inline-block;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.875rem;
-  margin-top: var(--espaco-medio);
-  backdrop-filter: blur(4px);
-}
-
-/* Seção Como Funciona */
-.como-funciona {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--espaco-grande) var(--espaco-medio);
-}
-
-.grid-passos {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espaco-grande);
-  margin-top: var(--espaco-grande);
-  text-align: left; /* Muda para alinhamento à esquerda, mais editorial */
-}
-
-@media (min-width: 768px) {
-  .grid-passos {
-    grid-template-columns: repeat(3, 1fr);
-    position: relative;
-  }
-  
-  /* Linha sutil conectando os passos no desktop */
-  .grid-passos::before {
-    content: '';
-    position: absolute;
-    top: 30px;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background-color: #e2e8f0;
-    z-index: -1;
-  }
-}
-
-.passo {
-  background-color: transparent; /* Remove o fundo */
-  padding: 0;
-  border: none; /* Remove as bordas */
-  box-shadow: none;
-}
-
-.passo-icone {
-  width: 60px;
-  height: 60px;
-  background-color: #ffffff; /* Fundo branco */
-  color: var(--cor-primaria); /* Número na cor de destaque */
-  font-size: 1.75rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid #e2e8f0; /* Borda fina em vez de fundo cheio */
-  margin: 0 0 1.5rem 0; /* Alinha à esquerda */
-  transition: all 0.3s ease;
-}
-
-.passo:hover .passo-icone {
-  border-color: var(--cor-primaria);
-  color: #ffffff;
-  background-color: var(--cor-primaria);
-}
-
-.passo h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: var(--cor-texto);
-  font-weight: 700;
-}
-
-.passo p {
-  color: #64748b;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-/* Seção de Ajuda Adicional */
-.ajuda-adicional {
-  max-width: 1200px;
-  margin: var(--espaco-grande) auto 0 auto;
-  padding: var(--espaco-grande) var(--espaco-medio);
-  background-color: var(--cor-primaria-clara);
-  border-radius: var(--borda-arredondada);
-  text-align: center;
-}
-
-.ajuda-adicional h2 {
-  color: var(--cor-primaria-escura);
-  margin-bottom: var(--espaco-pequeno);
-  text-align: left;
-  border-bottom: 1px solid var(--cor-primaria); /* Linha azul para combinar com a caixa */
-  padding-bottom: var(--espaco-pequeno);
-}
-
-.ajuda-adicional > p {
-  color: var(--cor-texto-leve);
-  margin-bottom: var(--espaco-grande);
-}
-
-.grid-contatos {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espaco-medio);
-}
-
-@media (min-width: 768px) {
-  .grid-contatos {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.contato-card {
-  background-color: var(--cor-fundo-caixa);
-  padding: var(--espaco-medio);
-  border-radius: var(--borda-arredondada);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.contato-card strong {
-  display: block;
-  color: var(--cor-primaria);
-  font-size: 1.125rem;
-  margin-bottom: var(--espaco-pequeno);
-}
-
-.contato-card p {
-  font-size: 0.875rem;
-  color: var(--cor-texto);
-  margin-bottom: 0;
-}
-/* Categorias Refinadas (Sem tarja, foco no conteúdo) */
-.grid-categorias .card {
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 2rem 1.5rem;
-  background-color: #ffffff;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-}
-
-.grid-categorias .card:hover {
-  border-color: #cbd5e1;
-  transform: translateY(-4px);
-  box-shadow: 0 12px 20px -8px rgba(0,0,0,0.08);
-}
-
-.grid-categorias .card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  color: var(--cor-texto);
-}
-
-.grid-categorias .card p {
-  font-size: 0.95rem;
-  color: #64748b;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-}
-
-/* Cores nos botões e fundo pastel no hover */
-.card-saude .btn-card { color: #10b981; }
-.card-saude:hover { border-color: #10b981; background-color: #ecfdf5; }
-.card-saude:hover .btn-card { color: #10b981; }
-
-.card-consumidor .btn-card { color: #d97706; }
-.card-consumidor:hover { border-color: #f59e0b; background-color: #ffeeda; }
-.card-consumidor:hover .btn-card { color: #d97706; }
-
-.card-bairro .btn-card { color: #2563eb; }
-.card-bairro:hover { border-color: #3b82f6; background-color: #eff6ff; }
-.card-bairro:hover .btn-card { color: #2563eb; }
-
-.card-servicos .btn-card { color: #7c3aed; }
-.card-servicos:hover { border-color: #7c3aed; background-color: #f5f3ff; }
-.card-servicos:hover .btn-card { color: #7c3aed; }
-
-.card-pequenas-causas .btn-card { color: #dc2626; }
-.card-pequenas-causas:hover { border-color: #dc2626; background-color: #fef2f2; }
-.card-pequenas-causas:hover .btn-card { color: #dc2626; }
-
-/* Deixa o botão 'Ver Modelos' mais limpo */
-.grid-categorias .btn-card {
-  background: transparent;
-  padding: 0;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-}
-
-/* Ignora a regra azul padrão no hover */
-.grid-categorias .card:hover .btn-card {
-  background-color: transparent;
-}
-
-/* Traz a setinha de volta e cria a animação */
-.grid-categorias .btn-card::after {
-  content: ' →';
-  transition: transform 0.2s ease;
-}
-
-/* Faz a setinha deslizar para a direita no hover */
-.grid-categorias .card:hover .btn-card::after {
-  transform: translateX(4px);
-}
-
-/* Botão que leva ao Diretório de Emergência (na seção ajuda-adicional) */
-.btn-emergencia-home {
-  display: inline-block;
-  margin-top: var(--espaco-grande);
-  padding: 0.75rem 1.5rem;
-  background-color: var(--cor-alerta);
-  color: white;
-  font-weight: 700;
-  font-size: 1rem;
-  border-radius: 50px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.btn-emergencia-home:hover {
-  background-color: #c2410c;
-  text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
-}
-
-body.alto-contraste .btn-emergencia-home {
-  background-color: #ffff00;
-  color: #000000;
-}
-
-/* ===== Hero com ilustração de fundo (à direita, atrás do conteúdo) ===== */
+/* ===== HERO COM ILUSTRAÇÃO DE FUNDO ===== */
 .hero {
     position: relative;
-    background-color: #2563eb;   /* azul base — liga com o azul da imagem */
+    background-color: var(--cor-primaria); /* Azul base #2563eb */
+    color: white;
+    padding: var(--espaco-grande) var(--espaco-medio);
+    text-align: center;
     overflow: hidden;
 }
 
-/* A ilustração entra aqui, como camada decorativa atrás do texto */
+/* Ilustração decorativa atrás do texto (desktop) */
 .hero::before {
     content: "";
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 55%;                  /* ocupa só a metade direita no desktop */
+    width: 130%;
     background-image: url('../assets/imagens/hero-cidadaos.png');
     background-repeat: no-repeat;
-        background-position: 0% center; /* 80% da esquerda = 20% de distância da direita */
-    background-size: auto 100%;  /* altura total, largura proporcional (sem distorcer) */
-    opacity: 0.9;                /* 0.9 = quase cheia; baixe p/ fundir mais */
+    background-position: 80% center; /* Ajustado conforme solicitado */
+    background-size: auto 100%;
+    opacity: 0.9;
     z-index: 0;
-    pointer-events: none;        /* não rouba cliques da busca */
+    pointer-events: none;
 }
 
-/* Garante que título, subtítulo e busca fiquem NA FRENTE da imagem */
+/* Garante que o conteúdo fique NA FRENTE da imagem */
 .hero .container {
     position: relative;
     z-index: 1;
 }
 
-/* Mobile: a ilustração vira um toque sutil atrás do texto (não polui) */
+.hero h1 {
+    color: white;
+    font-size: 2rem;
+    max-width: 800px;
+    margin: 0 auto var(--espaco-medio) auto;
+}
+
+.hero p {
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.95;
+}
+
+/* Selo de Privacidade no Hero */
+.selo-privacidade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    margin-top: var(--espaco-medio);
+    backdrop-filter: blur(4px);
+}
+
+/* ===== BUSCA COM LUPA (NOVO) ===== */
+.busca-lupa {
+    display: flex;
+    align-items: stretch;
+    background-color: var(--cor-fundo-caixa);
+    border-radius: var(--borda-arredondada);
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: var(--espaco-medio) auto 0 auto;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.busca-lupa:focus-within {
+    border-color: var(--cor-primaria);
+}
+
+.busca-lupa input {
+    flex: 1;
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    color: var(--cor-texto);
+    min-width: 0;
+}
+
+.busca-lupa button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    border: none;
+    padding: 0;
+    width: 3.5rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.busca-lupa button:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.busca-lupa button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* Mobile: Busca ocupa tela cheia */
 @media (max-width: 768px) {
     .hero::before {
-        display: none;
+        display: none; /* Esconde ilustração no mobile */
     }
+    
+    .busca-lupa {
+        max-width: 100%;
+        margin: var(--espaco-medio) 0 0 0;
+    }
+    
+    .busca-lupa input {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .busca-lupa button {
+        width: 3.25rem;
+    }
+}
+
+/* ===== TÍTULOS DE SEÇÃO ===== */
+.secao-titulo {
+    text-align: left;
+    max-width: 1200px;
+    margin: var(--espaco-grande) auto var(--espaco-medio) auto;
+    padding: 0 var(--espaco-medio) var(--espaco-pequeno) var(--espaco-medio);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+/* ===== GRADES DE CATEGORIAS E ATALHOS ===== */
+.grid-categorias, .grid-atalhos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-medio);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espaco-medio);
+}
+
+@media (min-width: 768px) {
+    .grid-categorias { grid-template-columns: repeat(2, 1fr); }
+    .grid-atalhos { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 992px) {
+    .grid-categorias { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Cards de Categoria Refinados */
+.grid-categorias .card {
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    background-color: var(--cor-fundo-caixa);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-categorias .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -8px rgba(0,0,0,0.08);
+}
+
+.grid-categorias .card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--cor-texto);
+}
+
+.grid-categorias .card p {
+    font-size: 0.95rem;
+    color: var(--cor-texto-leve);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Cores específicas por categoria no hover */
+.card-saude:hover { border-color: #10b981; background-color: #ecfdf5; }
+.card-saude .btn-card { color: #10b981; }
+
+.card-consumidor:hover { border-color: #f59e0b; background-color: #ffeeda; }
+.card-consumidor .btn-card { color: #d97706; }
+
+.card-bairro:hover { border-color: #3b82f6; background-color: #eff6ff; }
+.card-bairro .btn-card { color: #2563eb; }
+
+.card-servicos:hover { border-color: #7c3aed; background-color: #f5f3ff; }
+.card-servicos .btn-card { color: #7c3aed; }
+
+.card-pequenas-causas:hover { border-color: #dc2626; background-color: #fef2f2; }
+.card-pequenas-causas .btn-card { color: #dc2626; }
+
+/* Botão "Ver Modelos" limpo com seta animada */
+.grid-categorias .btn-card {
+    background: transparent;
+    padding: 0;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.grid-categorias .btn-card::after {
+    content: ' →';
+    transition: transform 0.2s ease;
+}
+
+.grid-categorias .card:hover .btn-card::after {
+    transform: translateX(4px);
+}
+
+/* ===== SEÇÃO COMO FUNCIONA ===== */
+.como-funciona {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--espaco-grande) var(--espaco-medio);
+}
+
+.grid-passos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-grande);
+    margin-top: var(--espaco-grande);
+    text-align: left;
+}
+
+@media (min-width: 768px) {
+    .grid-passos {
+        grid-template-columns: repeat(3, 1fr);
+        position: relative;
+    }
+    
+    .grid-passos::before {
+        content: '';
+        position: absolute;
+        top: 30px;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background-color: var(--cor-borda);
+        z-index: -1;
+    }
+}
+
+.passo {
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.passo-icone {
+    width: 60px;
+    height: 60px;
+    background-color: var(--cor-fundo-caixa);
+    color: var(--cor-primaria);
+    font-size: 1.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--cor-borda);
+    margin: 0 0 1.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.passo:hover .passo-icone {
+    border-color: var(--cor-primaria);
+    color: #ffffff;
+    background-color: var(--cor-primaria);
+}
+
+.passo h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.passo p {
+    color: var(--cor-texto-leve);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ===== AJUDA ADICIONAL ===== */
+.ajuda-adicional {
+    max-width: 1200px;
+    margin: var(--espaco-grande) auto 0 auto;
+    padding: var(--espaco-grande) var(--espaco-medio);
+    background-color: var(--cor-primaria-clara);
+    border-radius: var(--borda-arredondada);
+    text-align: center;
+}
+
+.ajuda-adicional h2 {
+    color: var(--cor-primaria-escura);
+    margin-bottom: var(--espaco-pequeno);
+    text-align: left;
+    border-bottom: 1px solid var(--cor-primaria);
+    padding-bottom: var(--espaco-pequeno);
+}
+
+.ajuda-adicional > p {
+    color: var(--cor-texto-leve);
+    margin-bottom: var(--espaco-grande);
+}
+
+.grid-contatos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-medio);
+}
+
+@media (min-width: 768px) {
+    .grid-contatos { grid-template-columns: repeat(3, 1fr); }
+}
+
+.contato-card {
+    background-color: var(--cor-fundo-caixa);
+    padding: var(--espaco-medio);
+    border-radius: var(--borda-arredondada);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.contato-card strong {
+    display: block;
+    color: var(--cor-primaria);
+    font-size: 1.125rem;
+    margin-bottom: var(--espaco-pequeno);
+}
+
+.contato-card p {
+    font-size: 0.875rem;
+    color: var(--cor-texto);
+    margin-bottom: 0;
+}
+
+.btn-emergencia-home {
+    display: inline-block;
+    margin-top: var(--espaco-grande);
+    padding: 0.75rem 1.5rem;
+    background-color: var(--cor-alerta);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-emergencia-home:hover {
+    background-color: #c2410c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+}
+
+/* ===== ALTO CONTRASTE ESPECÍFICO DA HOME ===== */
+body.alto-contraste .hero {
+    background-color: var(--cor-fundo-caixa);
+    background-image: none;
+}
+
+body.alto-contraste .hero h1,
+body.alto-contraste .hero p,
+body.alto-contraste .selo-privacidade {
+    color: var(--cor-texto);
+}
+
+body.alto-contraste .selo-privacidade {
+    background-color: var(--cor-fundo-caixa);
+    border-color: var(--cor-borda);
+}
+
+body.alto-contraste .grid-categorias .card,
+body.alto-contraste .contato-card {
+    background-color: var(--cor-fundo-caixa);
+    border-color: var(--cor-borda);
+}
+
+body.alto-contraste .card-saude:hover,
+body.alto-contraste .card-consumidor:hover,
+body.alto-contraste .card-bairro:hover,
+body.alto-contraste .card-servicos:hover,
+body.alto-contraste .card-pequenas-causas:hover {
+    background-color: var(--cor-fundo-caixa);
+}
+
+body.alto-contraste .passo-icone {
+    background-color: var(--cor-fundo-caixa);
+    border-color: var(--cor-borda);
+}
+
+body.alto-contraste .btn-emergencia-home {
+    background-color: #ffff00;
+    color: #000000;
 }

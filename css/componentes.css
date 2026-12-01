@@ -292,11 +292,11 @@ body.alto-contraste .btn-card {
    Vermelho opaco quando inativo; estado ativo segue o padrão azul dos outros.
    ========================================= */
 .menu-principal .menu-link[href="diretorio-emergencia.html"]:not(.ativo) {
-  color: #b91c1c;
+  color: var(--cor-destaque)
 }
 
 .menu-principal .menu-link[href="diretorio-emergencia.html"]:not(.ativo):hover {
-  color: #991b1b;
+  color: var(--cor-destaque-hover);
   background-color: #fef2f2;
 }
 

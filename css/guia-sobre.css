@@ -122,3 +122,24 @@
   color: var(--cor-sucesso);
   border-bottom-color: #bbf7d0;
 }
+
+/* Alto Contraste: destaque privacidade */
+body.alto-contraste .destaque-privacidade {
+  background-color: var(--cor-fundo-caixa);
+  border-color: var(--cor-borda);
+}
+
+body.alto-contraste .destaque-privacidade h2 {
+  color: var(--cor-texto);
+  border-bottom-color: var(--cor-borda);
+}
+
+/* Alto Contraste: aviso importante (guia protocolo) */
+body.alto-contraste .aviso-importante {
+  background-color: var(--cor-fundo-caixa);
+  border-color: var(--cor-borda);
+}
+
+body.alto-contraste .aviso-importante h3 {
+  color: var(--cor-texto);
+}

@@ -1,41 +1,80 @@
 /* ================================================================
    BIBLIOTECA — ESTILOS DO CATÁLOGO
-   
-   O que faz: Estiliza a área de filtros (botões de categoria) e a
-              grade de resultados (cards dinâmicos).
-   Depende de: variaveis.css, componentes.css
+
+   O que faz: Estiliza a área de controles (busca com lupa + filtros)
+              e a grade de resultados (cards dinâmicos).
+   Depende de: variaveis.css, base.css, layout.css, componentes.css
    Mexe em: biblioteca.html
    ================================================================ */
 
+/* ===== ÁREA DE CONTROLES (card branco acima dos cards) ===== */
 .area-controles {
   background-color: var(--cor-fundo-caixa);
   padding: var(--espaco-grande) var(--espaco-medio);
   border-radius: var(--borda-arredondada);
   margin-bottom: var(--espaco-grande);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box; /* padding calculado DENTRO da largura */
 }
 
-/* =========================================
-   AJUSTE DO CAMPO DE BUSCA NA BIBLIOTECA
-   (Como aqui não tem botão, precisamos
-   restaurar a borda direita e tirar a sombra)
-   ========================================= */
-.area-controles .busca-container {
-  box-shadow: none; /* Remove a sombra da Home */
-  margin-bottom: var(--espaco-medio);
-}
-
-.area-controles .busca-container input {
-  border: 2px solid var(--cor-borda); /* Devolve a borda completa */
-  border-radius: var(--borda-arredondada);
+/* ===== BUSCA COM LUPA (mesmo padrão visual da Home) ===== */
+.busca-lupa {
+  display: flex;
+  align-items: stretch;
   background-color: var(--cor-fundo);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--borda-arredondada);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto var(--espaco-medio) auto;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.area-controles .busca-container input:focus {
+.busca-lupa:focus-within {
   border-color: var(--cor-primaria);
   background-color: var(--cor-fundo-caixa);
 }
 
+.busca-lupa input {
+  flex: 1;          /* ocupa todo o espaço restante */
+  min-width: 0;     /* permite encolher sem estourar a tela */
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cor-texto);
+  padding: 0.875rem 1rem;
+  font-size: 0.95rem;
+  font-family: var(--fonte-base);
+}
+
+.busca-lupa button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;   /* nunca encolhe */
+  width: 3.25rem;
+  padding: 0;
+  border: none;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.busca-lupa button:hover {
+  background-color: var(--cor-primaria-escura);
+}
+
+.busca-lupa button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ===== FILTROS DE CATEGORIA (pílulas) ===== */
 .filtros-categoria {
   display: flex;
   flex-wrap: wrap;
@@ -48,9 +87,10 @@
   background-color: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   padding: 0.5rem 1rem;
-  border-radius: 20px; /* Formato de pílula */
+  border-radius: 20px;
   cursor: pointer;
   font-size: 0.875rem;
+  font-family: var(--fonte-base);
   color: var(--cor-texto);
   transition: all 0.2s;
 }
@@ -62,32 +102,43 @@
 
 .filtro-btn.ativo {
   background-color: var(--cor-primaria);
-  color: white;
   border-color: var(--cor-primaria);
+  color: #ffffff;
 }
 
-/* Grade de Resultados */
+/* ===== GRADE DE RESULTADOS ===== */
 .grid-resultados {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--espaco-medio);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-  .grid-resultados {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Card da minuta: contenção total contra scroll horizontal */
+.grid-resultados .card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;     /* CRUCIAL: deixa o item encolher abaixo do conteúdo */
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-@media (min-width: 1024px) {
-  .grid-resultados {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.grid-resultados .card h3,
+.grid-resultados .card p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 /* Tag de categoria dentro do card */
 .card-tag {
   display: inline-block;
+  align-self: flex-start;
   background-color: var(--cor-primaria-clara);
   color: var(--cor-primaria);
   font-size: 0.75rem;
@@ -99,14 +150,118 @@
   letter-spacing: 0.5px;
 }
 
-/* Ajuste para o botão dentro do card da biblioteca */
-.card .btn-card {
-  margin-top: auto; /* Empurra o botão para o fundo do card */
+/* Botão do card: sempre no fundo, nunca estoura a largura */
+.grid-resultados .card .btn-card {
+  margin-top: auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
 }
 
+/* Estado de carregamento / vazio */
 .carregando {
   text-align: center;
   color: var(--cor-texto-leve);
   grid-column: 1 / -1;
   padding: var(--espaco-grande);
+}
+
+/* ===== MOBILE (até 768px): sem scroll horizontal ===== */
+@media (max-width: 768px) {
+  .area-controles {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 0; /* encosta nas laterais da tela */
+  }
+
+  .busca-lupa {
+    margin-bottom: 0.75rem;
+  }
+
+  .busca-lupa input {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .busca-lupa button {
+    width: 3rem;
+  }
+
+  .filtros-categoria {
+    justify-content: flex-start;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  .filtro-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .grid-resultados {
+    gap: 0.875rem;
+  }
+
+  .grid-resultados .card {
+    padding: 1rem;
+  }
+
+  .grid-resultados .card .btn-card {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== DESKTOP (a partir de 1024px): 3 colunas ===== */
+@media (min-width: 1024px) {
+  .grid-resultados {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== ALTO CONTRASTE ===== */
+body.alto-contraste .area-controles {
+  background-color: var(--cor-fundo-caixa);
+  border: 1px solid var(--cor-borda);
+  box-shadow: none;
+}
+
+body.alto-contraste .busca-lupa {
+  background-color: var(--cor-fundo-caixa);
+  border-color: var(--cor-borda);
+}
+
+body.alto-contraste .busca-lupa input {
+  color: var(--cor-texto);
+}
+
+body.alto-contraste .busca-lupa button {
+  background-color: #ffff00;
+  color: #000000;
+}
+
+body.alto-contraste .filtro-btn {
+  background-color: var(--cor-fundo-caixa);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+body.alto-contraste .filtro-btn.ativo {
+  background-color: #ffff00;
+  border-color: #ffff00;
+  color: #000000;
+}
+
+body.alto-contraste .grid-resultados .card {
+  background-color: var(--cor-fundo-caixa);
+  border-color: var(--cor-borda);
+}
+
+body.alto-contraste .card-tag {
+  background-color: var(--cor-fundo-caixa);
+  color: var(--cor-texto-leve);
+  border: 1px solid var(--cor-borda);
 }
