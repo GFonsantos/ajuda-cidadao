@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/icons/logo.png" alt="Logo Ajuda Cidadão" width="120" style="margin-bottom: 1rem;">
+  <img src="assets/icons/logo.png" alt="Logo Ajuda Cidadão" width="120" style="margin-bottom: 2rem;">
   
   # 🏛️ Ajuda Cidadão
   
