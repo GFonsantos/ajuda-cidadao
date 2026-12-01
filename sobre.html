@@ -102,43 +102,72 @@
             </div>
     </div>
 
-        <main class="container pagina-conteudo">
-                <h1 class="titulo-pagina">Sobre o Projeto e Privacidade</h1>
+        <main class="container pagina-conteudo sobre-container">
+            <header class="sobre-header">
+                <h1 class="titulo-pagina">Sobre o Projeto</h1>
+                <p class="sobre-subtitulo">Extensão Acadêmica • 100% Gratuito</p>
+            </header>
 
-        <section class="bloco-texto">
-        <h2>O que é o Ajuda Cidadão?</h2>
-        <p>O <strong>Ajuda Cidadão</strong> é um projeto acadêmico de extensão universitária focado em inclusão digital e acesso à justiça. Nosso objetivo é fornecer ferramentas gratuitas para que qualquer pessoa, mesmo sem conhecimento jurídico, possa redigir documentos formais para reivindicar seus direitos básicos perante órgãos públicos e empresas.</p>
-        <p>Acreditamos que a cidadania se exerce na prática. Por isso, eliminamos o "juridiquês" e oferecemos modelos prontos, explicados em linguagem simples, com um sistema inteligente que preenche o documento para você, sem que você precise abrir o Word ou saber formatar um ofício.</p>
-        </section>
+            <div class="sobre-grid">
+                <!-- Card Nossa Missão -->
+                <section class="card-institucional">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h2>Nossa Missão</h2>
+                    <p>Milhões de brasileiros deixam de reivindicar direitos básicos não por falta de razão, mas por falta de acesso à linguagem jurídica formal. O Ajuda Cidadão nasce para preencher essa lacuna: somos uma ponte entre a legislação complexa e a realidade de quem precisa protocolar um pedido no SUS, contestar uma cobrança abusiva ou garantir vaga em creche.</p>
+                    <p>Mais do que gerar documentos, nosso objetivo é <strong>democratizar o letramento jurídico</strong>: cada modelo vem acompanhado de orientações práticas sobre onde entregar, quais anexos levar e prazos legais, transformando o cidadão de mero solicitante em agente ativo de seus próprios direitos.</p>
+                </section>
 
-        <section class="bloco-texto destaque-privacidade">
-        <h2>🔒 Compromisso Absoluto com a Privacidade (LGPD)</h2>
-        <p>Este site foi construído sob o princípio de <strong>Privacy-by-Design</strong> (Privacidade desde a Concepção). Isso significa que a proteção dos seus dados é a base da nossa arquitetura, e não um detalhe.</p>
-        <ul>
-        <li><strong>Zero Coleta de Dados:</strong> Nós não temos banco de dados. Não há cadastro, login ou armazenamento de informações.</li>
-        <li><strong>Preenchimento Local:</strong> Quando você digita seu CPF ou endereço no formulário, esses dados <strong>nunca saem do seu aparelho</strong> (celular ou computador). Eles não trafegam pela internet.</li>
-        <li><strong>Sem Rastreamento:</strong> Não usamos cookies de rastreamento, Google Analytics ou qualquer ferramenta de espionagem.</li>
-        <li><strong>Ajustes de Tela:</strong> As únicas informações que ficam salvas no seu navegador são as preferências de acessibilidade (tamanho da fonte e alto contraste), para que você não precise ajustá-las toda vez que voltar ao site.</li>
-        </ul>
-        <p>Seus dados sensíveis estão seguros. É você e o seu aparelho. Nada mais.</p>
-        </section>
+                <!-- Card Extensão Universitária (Reformulado) -->
+                <section class="card-institucional">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <h2>Extensão Universitária</h2>
+                    <p>Este projeto nasceu no curso de Análise e Desenvolvimento de Sistemas como iniciativa de extensão universitária. Nossa meta é aplicar conhecimento técnico para resolver problemas reais da comunidade.</p>
+                    <p>Buscamos parcerias interdisciplinares com cursos de Direito, Contabilidade e Serviço Social para validar nossos modelos e ampliar nosso impacto social, alinhados aos Objetivos de Desenvolvimento Sustentável (ODS 16).</p>
+                </section>
 
-        <section class="bloco-texto">
-        <h2>Base Legal e Fontes</h2>
-        <p>Os modelos e orientações deste site foram elaborados com base na legislação brasileira vigente, incluindo:</p>
-        <ul>
-        <li><strong>Constituição Federal de 1988</strong> (Direitos sociais à saúde, educação e moradia).</li>
-        <li><strong>Código de Defesa do Consumidor (CDC - Lei nº 8.078/90)</strong> (Proteção contra cobranças abusivas e vícios de produtos).</li>
-        <li><strong>Lei de Acesso à Informação (LAI - Lei nº 12.527/11)</strong> (Transparência e direito de petição aos órgãos públicos).</li>
-        <li><strong>Estatuto da Criança e do Adolescente (ECA - Lei nº 8.069/90)</strong> (Garantia de vagas em creches e escolas).</li>
-        </ul>
-        </section>
+                <!-- Card Privacidade (Destaque Cereja) -->
+                <section class="card-privacidade">
+                    <div class="card-icon icon-cereja">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h2>Privacy-by-Design</h2>
+                    <p class="destaque-texto">Proteção de dados é a base da nossa arquitetura, não um detalhe.</p>
+                    <ul class="lista-privacidade">
+                        <li><strong>Zero Coleta:</strong> Sem banco de dados, login ou armazenamento.</li>
+                        <li><strong>Processamento Local:</strong> Seus dados nunca saem do seu aparelho.</li>
+                        <li><strong>Sem Rastreamento:</strong> Zero cookies, zero analytics, zero espionagem.</li>
+                        <li><strong>Persistência Mínima:</strong> Apenas preferências de acessibilidade são salvas localmente.</li>
+                    </ul>
+                    <p class="arquitetura-tecnica"><strong>Arquitetura Técnica:</strong> Utilizamos stack Jamstack com processamento 100% client-side. Nenhum dado é enviado a servidores externos em nenhuma etapa — nem mesmo metadados de uso. O site funciona offline após o primeiro carregamento, eliminando qualquer risco de interceptação em rede.</p>
+                    <p class="selo-seguranca">✓ Seus dados sensíveis estão seguros. É você e o seu aparelho. Nada mais.</p>
+                </section>
 
+                <!-- Card Base Legal -->
+                <section class="card-institucional">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h2>Fundamentação Legal</h2>
+                    <p>Modelos e orientações baseados na legislação vigente:</p>
+                    <ul class="lista-leis">
+                        <li><strong>CF/1988:</strong> Direitos sociais à saúde, educação e moradia.</li>
+                        <li><strong>CDC (Lei 8.078/90):</strong> Proteção contra cobranças abusivas.</li>
+                        <li><strong>LAI (Lei 12.527/11):</strong> Transparência e direito de petição.</li>
+                        <li><strong>ECA (Lei 8.069/90):</strong> Garantia de vagas em creches/escolas.</li>
+                    </ul>
+                    <p class="nota-atualizacao"><em>*Os modelos são elaborados com base em fontes oficiais e passam por revisão periódica. Última atualização: Dezembro/2026.*</em></p>
+                </section>
+            </div>
         </main>
 
     <footer class="rodape no-print">
         <p>Projeto Acadêmico de Utilidade Pública • 100% Gratuito e Sem Coleta de Dados</p>
         <p>Telefones Úteis: SAMU 192 | Defesa Civil 199 | Disque Direitos Humanos 100</p>
+        <p class="copyright">&copy; 2026 Fonsantos Tecnologia. Todos os direitos reservados.</p>
     </footer>
 
     <!-- JS -->
