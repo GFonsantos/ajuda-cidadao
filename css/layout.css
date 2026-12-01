@@ -55,9 +55,9 @@ main, .container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem; /* Espaço menor entre os links */
+  gap: 0.1rem; /* Espaço menor entre os links */
   background-color: var(--cor-fundo);
-  padding: 0.25rem;
+  padding: 0.15rem;
   border-radius: 50px; /* Formato de pílula */
   border: 1px solid var(--cor-borda);
 }
@@ -200,5 +200,74 @@ main, .container {
     padding: 1rem;
     border-radius: 8px;
     justify-content: space-between;
+  }
+}
+
+/* ===== Barra de acessibilidade: compacta + maior (vence componentes.css) ===== */
+.barra-acessibilidade {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 0.2rem 0.3rem !important;
+}
+.barra-acessibilidade button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.3rem !important;
+  padding: 0.35rem 0.5rem !important;
+  font-size: 1rem !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+.barra-acessibilidade svg,
+#btn-alto-contraste svg,
+#btn-contraste svg {
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  color: var(--cor-texto) !important;
+  stroke: var(--cor-texto) !important;
+}
+body.alto-contraste .barra-acessibilidade svg,
+body.alto-contraste #btn-alto-contraste svg,
+body.alto-contraste #btn-contraste svg {
+  color: #ffff00 !important;
+  stroke: #ffff00 !important;
+}
+
+@media (max-width: 991px) {
+  .cabecalho-conteudo {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .logo { flex: 0 0 auto; }
+  .logo-img { max-height: 50px; }
+  .menu-hamburger { flex: 0 0 auto; display: block; padding: 0.25rem; }
+  .barra-acessibilidade {
+    margin: 0 !important;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0 !important;
+    padding: 0.15rem 0.2rem !important;
+    overflow: visible !important;
+  }
+  .barra-acessibilidade button {
+    padding: 0.3rem 0.35rem !important;
+    gap: 0.25rem !important;
+    font-size: 0.9rem !important;
+  }
+  .barra-acessibilidade svg,
+  #btn-alto-contraste svg,
+  #btn-contraste svg {
+    width: 22px !important;
+    height: 22px !important;
   }
 }

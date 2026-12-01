@@ -43,18 +43,13 @@
                     </svg>
                 </button>
                 <button type="button" id="btn-modo-pcd" class="btn-modo-pcd" title="Ativar modo de acessibilidade ampliada" aria-pressed="false">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M12 2v4"></path>
-                        <path d="M12 18v4"></path>
-                        <path d="M4.93 4.93l2.83 2.83"></path>
-                        <path d="M16.24 16.24l2.83 2.83"></path>
-                        <path d="M2 12h4"></path>
-                        <path d="M18 12h4"></path>
-                        <path d="M4.93 19.07l2.83-2.83"></path>
-                        <path d="M16.24 7.76l2.83-2.83"></path>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.2em">
+                        <circle cx="12" cy="4" r="2"></circle>
+                        <path d="M12 6v6h6l2 6"></path>
+                        <path d="M12 9h5"></path>
+                        <path d="M13 12a5 5 0 1 0 4 8"></path>
                     </svg>
-                    <span>Modo PCD</span>
+                    <span>PCD</span>
                 </button>
             </div>
 
@@ -105,12 +100,16 @@
 
             <!-- ÁREA DE BUSCA RÁPIDA -->
     <div class="area-controles no-print">
-        <div class="busca-container">
+        <div class="busca-container busca-lupa">
             <label for="campo-busca" class="sr-only">Buscar modelos por palavra-chave</label>
-            <input type="text" id="campo-busca" placeholder="Buscar modelos (ex: falta de remédio, buraco, conta de luz...)">
-                        <button type="button" aria-label="Buscar">Buscar</button>
-                    </div>
-                </div>
+            <input type="text" id="campo-busca" placeholder="Ex: falta de remédio, buraco, conta de luz..." autocomplete="off">
+            <button type="button" aria-label="Buscar modelos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
 
         <main class="container">
         <a href="biblioteca.html" class="btn-voltar no-print">&larr; Voltar para a Biblioteca</a>

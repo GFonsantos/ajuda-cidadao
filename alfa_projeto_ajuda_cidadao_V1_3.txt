@@ -1,7 +1,7 @@
 ================================================================================
 ALFA DO PROJETO AJUDA CIDADÃO
 Documento-mestre de continuidade do projeto
-Versão 1.2 — Acessibilidade Ampliada e Orientação Prática
+Versão 1.3 — Identidade Visual Consolidada e Acessibilidade Refinada
 Fonsantos Tecnologia — 2026
 ================================================================================
 --------------------------------------------------------------------------------
@@ -69,18 +69,31 @@ Entregar" com links oficiais (Consumidor.gov.br, Fala.BR), checklist de
 anexos na página de documento, Leitor de Voz via Web Speech API com Modo
 PCD (botão único que ativa barra de leitura e botões de ler campo ao lado
 dos labels), e correção de bugs críticos nos JSONs (espaços fantasmas).
+FASE 8 — IDENTIDADE VISUAL E REFINAMENTO DE ACESSIBILIDADE (dez/2026): Nova
+paleta (cinza gelo, azul ardósia, vermelho cereja), busca unificada com ícone
+de lupa (SVG) na Home e Biblioteca, ícones SVG inline no lugar de emojis
+(cadeado no selo, contraste no header, cadeira de rodas no Modo PCD), barra
+de acessibilidade compacta, leitura de voz limpa (sem underlines e sem "(a)")
+e correção do scroll horizontal da Biblioteca no mobile.
 ESTADO ATUAL: Fundação consolidada, expansões concluídas, acessibilidade
-ampliada operacional. Pronto para testes em aparelho real e deploy.
+ampliada operacional, identidade visual v1.3 aplicada. Pronto para testes em
+aparelho real e deploy.
 --------------------------------------------------------------------------------
 3. IDENTIDADE VISUAL
 --------------------------------------------------------------------------------
 CORES (tokens em css/variaveis.css):
 --cor-primaria: #2563eb (Azul confiança — botões e links)
 --cor-primaria-escura: #1d4ed8
---cor-fundo: #f8fafc (Cinza muito claro)
+--cor-primaria-clara: #eff6ff (Fundos suaves e tag de categoria)
+--cor-secundaria / --cor-texto: #334155 (Azul ardósia — leitura e títulos)
+--cor-texto-leve: #64748b (Ardósia médio para resumos)
+--cor-fundo: #f0f4f8 (Cinza gelo)
 --cor-fundo-caixa: #ffffff (Cards e formulários)
---cor-texto: #1e293b (Cinza escuro para leitura)
---cor-texto-leve: #64748b (Cinza médio para resumos)
+--cor-borda: #e2e8f0
+--cor-sucesso: #16a34a | --cor-alerta: #ea580c
+--cor-destaque: #be123c (Vermelho cereja — emergência/erro)
+--cor-destaque-hover: #9f1239
+Alto Contraste: body.alto-contraste (fundo #000, texto #fff, destaque #ffff00).
 TIPOGRAFIA: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto.
 (Fontes nativas do sistema para carregar instantaneamente sem internet).
 ESTILOS ESPECÍFICOS:
@@ -97,6 +110,15 @@ excesso de estímulo visual, posicionada antes do Assistente de Triagem.
 - Assistente de Triagem alinhado à largura do site (max-width: 1200px com
 margens calculadas), grade com ícones SVG no início e lista editorial com
 descrição nas subetapas.
+- Busca unificada ".busca-lupa": input flex:1 + botão quadrado com SVG de lupa
+(Home e Biblioteca), placeholder curto para caber no mobile.
+- Hero da Home com ilustração hero-cidadaos.png em ::before à direita
+(desktop), oculta em <=768px; conteúdo em z-index acima da imagem.
+- Barra de acessibilidade compacta (gap 0, padding reduzido, font 1rem/0.9rem,
+ícones 24/22px) com !important para vencer o componentes.css; header mobile
+em uma linha (logo | barra | hambúrguer).
+- Ícones SVG inline (R6): cadeado (selo de privacidade), contraste (header),
+cadeira de rodas (Modo PCD), lupa (busca). O 🔊 dos campos permanece pactuado.
 ACESSIBILIDADE (app.js + leitor-voz.js):
 - Botões A+/A- salvam a preferência no localStorage.
 - Modo Alto Contraste (fundo preto, texto amarelo/branco).
@@ -104,7 +126,8 @@ ACESSIBILIDADE (app.js + leitor-voz.js):
 - Modo PCD (localStorage 'ajuda-modo-pcd'): ativa barra do Leitor de Voz e
 botões de ler campo ao lado dos labels do formulário.
 - Leitor de Voz (Web Speech API): lê o documento em pt-BR, pulando colchetes
-não preenchidos, com controles de Pausar/Retomar/Parar e seletor de
+não preenchidos, trocando sequências de underlines (_{2,}) por pausa ("... ")
+e removendo flexões "(a)", com controles de Pausar/Retomar/Parar e seletor de
 velocidade (0.8x, 1x, 1.2x).
 --------------------------------------------------------------------------------
 4. ARQUITETURA DE ARQUIVOS
@@ -213,7 +236,8 @@ localStorage 'ajuda-modo-pcd').
 2. O body ganha a classe 'modo-pcd-ativo', mostrando a barra do leitor e os
 botões de ler campo ao lado dos labels.
 3. Ao clicar em "Ouvir documento", o texto da folha A4 é lido em pt-BR via
-Web Speech API, pulando os colchetes não preenchidos (regex /\[.*?\]/g).
+Web Speech API, pulando colchetes (/\[.*?\]/g), trocando underlines (/_ {2,}/g
+sem espaço: /_{2,}/g) por "... " e removendo "(a)" (/\s*\(a\)/gi).
 4. Controles: Pausar/Retomar, Parar e seletor de velocidade (0.8x, 1x, 1.2x).
 5. A leitura para automaticamente ao clicar em "Editar", ao digitar no
 formulário, ao imprimir ou ao sair da página.
@@ -290,6 +314,12 @@ ponto exato; o botão "Parar" está sempre visível como saída garantida.
 - JSONs com espaços: Sempre que editar acervo-minutas.json ou triagem.json,
 verificar se não há espaços extras no final das chaves/valores (ex: "id "
 em vez de "id"). Isso quebra o motor inteiro.
+- Ordem de CSS: componentes.css carrega depois de layout.css; regras de mesma
+especificidade em componentes.css vencem. Overrides de espaçamento da barra
+de acessibilidade precisam de !important ou de edição na fonte.
+- Anexos/KB defasados: arquivos colados como conhecimento podem ser versões
+antigas. Sempre pedir a versão ATUAL do arquivo antes de editar; nunca
+regredir trabalho já aplicado.
 --------------------------------------------------------------------------------
 10. ROTEIRO FUTURO (roadmap acordado)
 --------------------------------------------------------------------------------
@@ -377,7 +407,18 @@ em voz alta ao clicar no ícone 🔊.
 · Correção de bugs críticos: espaços fantasmas nos JSONs (acervo-minutas.json
 e triagem.json) e ajuste do ID texto-minuta-container no documento.js.
 · Acervo expandido para 22 minutas reais e sincronizadas com a triagem.
+v1.3 — IDENTIDADE VISUAL CONSOLIDADA E ACESSIBILIDADE REFINADA (dez/2026):
+· Nova paleta: cinza gelo (#f0f4f8), azul ardósia (#334155), vermelho cereja
+(#be123c) + hover (#9f1239); primária mantida.
+· Busca unificada com SVG de lupa (.busca-lupa) na Home e Biblioteca.
+· Ícones SVG inline no lugar de emojis: cadeado (selo), contraste (header),
+cadeira de rodas (Modo PCD). 🔊 mantido por acordo.
+· Barra de acessibilidade compacta e header mobile em uma linha.
+· Leitor de voz limpo: sem underlines e sem "(a)".
+· Biblioteca mobile sem scroll horizontal (contenção de .area-controles e
+.grid-resultados).
+· Hero com ilustração à direita (desktop), oculta no mobile.
 ================================================================================
-FIM DO ALFA — v1.2
+FIM DO ALFA — v1.3
 "A lei é para todos. E o documento também." — alma do Ajuda Cidadão
 ================================================================================
