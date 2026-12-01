@@ -106,28 +106,28 @@ const elTextoMinuta = document.getElementById('texto-minuta-container');
         const grupo = document.createElement('div');
         grupo.className = 'campo-grupo';
         
-                     const label = document.createElement('label');
-                     label.textContent = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
-                     
-                     // --- Botão de ler o nome do campo (só aparece com Modo PCD ativo) ---
-                     const btnLerCampo = document.createElement('button');
-                     btnLerCampo.type = 'button';
-                     btnLerCampo.className = 'btn-ler-campo';
-                     btnLerCampo.setAttribute('aria-label', `Ler o nome deste campo: ${label.textContent}`);
-                     btnLerCampo.innerHTML = `
-                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                       </svg>
-                     `;
-                     btnLerCampo.addEventListener('click', () => {
-                       if (window.AjudaLeitor && window.AjudaLeitor.lerCampo) {
-                         window.AjudaLeitor.lerCampo(label.textContent);
-                       }
-                     });
+        const label = document.createElement('label');
+        label.textContent = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
+        
+        // --- Botão de ler o nome do campo (só aparece com Modo PCD ativo) ---
+        const btnLerCampo = document.createElement('button');
+        btnLerCampo.type = 'button';
+        btnLerCampo.className = 'btn-ler-campo';
+        btnLerCampo.setAttribute('aria-label', `Ler o nome deste campo: ${label.textContent}`);
+        btnLerCampo.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        `;
+        btnLerCampo.addEventListener('click', () => {
+          if (window.AjudaLeitor && window.AjudaLeitor.lerCampo) {
+            window.AjudaLeitor.lerCampo(label.textContent);
+          }
+        });
 
-                     const nomeUpper = nome.toUpperCase();
+        const nomeUpper = nome.toUpperCase();
 
         // Se o campo pedir descrição ou texto longo, usamos textarea
         const isTextoLongo = nomeUpper.includes('DESCREVER') || nomeUpper.includes('PROBLEMA') || nomeUpper.includes('MOTIVO') || nomeUpper.includes('RELATO');

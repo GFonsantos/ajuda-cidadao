@@ -26,6 +26,7 @@ main, .container {
   z-index: 100;
 }
 
+/* No celular, os menus ficam empilhados mas com respiro */
 .cabecalho-conteudo {
   max-width: 1200px;
   margin: 0 auto;
@@ -33,13 +34,6 @@ main, .container {
   display: flex;
   flex-direction: column; /* Mobile-first: empilha no celular */
   gap: var(--espaco-medio);
-  align-items: center;
-}
-
-/* No celular, os menus ficam empilhados mas com respiro */
-.cabecalho-conteudo {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 1rem;
 }

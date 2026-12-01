@@ -115,6 +115,17 @@
   .area-formulario.oculto {
     display: none; /* Esconde o form para o usuário focar na leitura */
   }
+
+  /* ✅ CORREÇÃO: Folha A4 responsiva sem scroll horizontal */
+  .folha-a4 {
+    padding: 1.5rem 1rem !important;
+    font-size: 13pt;
+    min-height: auto;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
 }
 @media (min-width: 992px) {
   .layout-documento {
@@ -272,101 +283,48 @@
    Quando o usuário manda imprimir, tudo isso entra em ação.
    ================================================================ */
 @media print {
-  /* 1. Esconde tudo que tem a classe no-print (menu, rodapé, formulário, botões, cabeçalho da página) */
-  .no-print {
-    display: none !important;
+  /* ✅ Esconde TUDO exceto a folha A4 e seu conteúdo direto */
+  body * {
+    visibility: hidden !important;
   }
 
-  /* 2. Zera as margens do site e desfaz o grid de duas colunas */
-  body, main, .container {
+  .folha-a4,
+  .folha-a4 * {
+    visibility: visible !important;
+  }
+
+  /* Reseta layout para impressão limpa */
+  body, main, .container, .layout-documento, .area-documento {
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     width: 100% !important;
-  }
-
-  .layout-documento {
-    display: block !important;
-  }
-
-  /* 3. Configura a área do documento e a folha A4 para ocupar a impressão perfeitamente */
-  .area-documento,
-  .area-documento .folha-a4 {
     display: block !important;
     height: auto !important;
-    max-height: none !important;
     overflow: visible !important;
-    width: 100% !important;
+  }
+
+  .folha-a4 {
     border: none !important;
     box-shadow: none !important;
-    padding: 0 !important; /* As margens da impressora cuidam do espaçamento */
+    padding: 20mm !important; /* Margem segura para impressoras */
     margin: 0 !important;
     min-height: auto !important;
-  }
-}
-
-/* =========================================
-   CONTROLE DE VISUALIZAÇÃO MOBILE (WIZARD)
-   ========================================= */
-.btn-conferir, .btn-editar {
-  display: none; /* Escondidos por padrão no desktop */
-}
-
-@media (max-width: 991px) {
-  /* Estilo do botão "Conferir documento" */
-  .btn-conferir {
-    display: block;
-    width: 100%;
-    background-color: var(--cor-primaria);
-    color: white;
-    border: none;
-    padding: var(--espaco-medio);
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: var(--borda-arredondada);
-    cursor: pointer;
-    margin-top: var(--espaco-grande);
-    text-align: center;
-  }
-  .btn-conferir:hover {
-    background-color: var(--cor-primaria-escura);
+    width: 100% !important;
+    max-width: none !important;
+    position: static !important;
   }
 
-  /* Estilo do botão "Editar" */
-  .btn-editar {
-    display: block;
-    background-color: transparent;
-    color: var(--cor-texto-leve);
-    border: 1px solid var(--cor-borda);
-    padding: var(--espaco-medio) var(--espaco-grande);
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: var(--borda-arredondada);
-    cursor: pointer;
-    margin-right: auto; /* Empurra o botão Imprimir para a direita */
-  }
-  .btn-editar:hover {
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-  }
-
-  /* A mágica da visibilidade */
-  .area-documento {
-    display: none; /* Esconde o documento por padrão no mobile */
-  }
-  .area-documento.visivel {
-    display: block; /* Mostra quando o usuário clica em "Conferir" */
-  }
-  .area-formulario.oculto {
-    display: none; /* Esconde o form para o usuário focar na leitura */
-  }
-}
-/* Ajustes específicos para telas menores */
-@media (max-width: 991px) {
-  .folha-a4 {
-    padding: 1.5rem 1rem; /* Margens menores no celular para caber o texto */
-    font-size: 13pt;      /* Fonte levemente menor para telas pequenas */
-    min-height: auto;     /* Não precisa ter a altura de uma folha física na tela */
+  /* Garante que botões, formulários e barras sumam */
+  .no-print,
+  .area-formulario,
+  .acoes-documento,
+  header,
+  footer,
+  nav,
+  .barra-acessibilidade,
+  .sticky-footer {
+    display: none !important;
   }
 }
 
