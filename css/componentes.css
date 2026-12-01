@@ -152,8 +152,6 @@ body.alto-contraste .btn-card {
 }
 
 .card .btn-card:hover {
-  background-color: var(--cor-primaria);
-  color: white;
   text-decoration: none;
 }
 /* =========================================

@@ -1,71 +1,100 @@
-# 🏛️ Ajuda Cidadão
+<div align="center">
+  <img src="assets/icons/logo.png" alt="Logo Ajuda Cidadão" width="120" style="margin-bottom: 1rem;">
+  
+  # 🏛️ Ajuda Cidadão
+  
+  **Extensão Acadêmica • Fonsantos Tecnologia • 100% Gratuito e Sem Coleta de Dados**
+  
+  Biblioteca aberta de modelos, minutas e orientação em linguagem simples. Democratizando o letramento jurídico através de tecnologia client-side e Privacy-by-Design.
+</div>
 
-**Biblioteca Aberta de Modelos, Minutas e Orientação em Linguagem Simples**
+---
 
-O **Ajuda Cidadão** é um projeto acadêmico de extensão universitária focado em inclusão digital e acesso à justiça. O site oferece uma plataforma web estática e de acesso aberto onde qualquer cidadão pode encontrar, preencher e imprimir documentos formais (requerimentos, ofícios, contestações, contratos) sem precisar de intermediários ou entender de "juridiquês".
+## 📸 Visão Geral do Projeto
+
+### Página Inicial
+Interface calma e institucional com busca unificada por linguagem natural. O cidadão encontra o documento certo sem precisar conhecer termos jurídicos.
+
+<div align="center">
+  <img src="assets/icons/image1.png" alt="Página inicial do portal Ajuda Cidadão em modo paisagem" width="100%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 1rem 0;">
+  <p><em>Home: busca unificada, navegação clara e identidade visual WCAG 2.1 AA</em></p>
+</div>
+
+### Compromisso com a Privacidade
+Arquitetura 100% client-side. Nenhum dado sensível sai do dispositivo do usuário, garantindo soberania total sobre informações pessoais.
+
+<div align="center">
+  <img src="assets/icons/image2.png" alt="Seção de privacidade da página Sobre em modo retrato" width="60%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 1rem 0;">
+  <p><em>Card Privacy-by-Design: transparência técnica e processamento local</em></p>
+</div>
+
+---
 
 ## 🎯 O Problema que Resolvemos
 
-Muitos cidadãos deixam de ter seus direitos atendidos porque não sabem como redigir um documento formal para protocolar em órgãos públicos ou empresas. O Ajuda Cidadão elimina essa barreira ao fornecer modelos prontos e um sistema inteligente que monta o documento para o usuário em tempo real.
+Muitos cidadãos deixam de ter seus direitos atendidos porque não sabem como redigir um documento formal para protocolar em órgãos públicos ou empresas. O **Ajuda Cidadão** elimina essa barreira ao fornecer modelos prontos e um sistema inteligente que monta o documento para o usuário em tempo real, sem intermediários e sem "juridiquês".
 
 ## ✨ Principais Recursos
 
-- **Motor de Formulário Dinâmico:** O JavaScript lê os campos `[ENTRE COLCHETES]` do arquivo JSON e constrói o formulário automaticamente. Não é preciso programar uma tela para cada documento novo.
-- **Máscaras Inteligentes:** Formatação em tempo real de CPF, CNPJ, Datas, Telefones e CEP, além de conversão automática para CAIXA ALTA em documentos oficiais.
-- **Impressão Limpa (A4):** Regras de `@media print` que escondem o site (menus, formulários e botões) e formatam o documento final perfeito para ser impresso ou salvo em PDF.
-- **Mega Menu Categorizado:** Navegação full-width expansível para suportar o crescimento do acervo.
-- **Acessibilidade Universal (WCAG 2.1):** Botões nativos de aumento de fonte, alto contraste, navegação por teclado e semântica HTML5 compatível com leitores de tela.
+-   **Motor de Formulário Dinâmico:** O JavaScript lê os campos `[ENTRE COLCHETES]` do JSON e constrói o formulário automaticamente. Zero código repetido para novos documentos.
+-   **Máscaras Inteligentes:** Formatação em tempo real de CPF, CNPJ, Datas, Telefones e CEP, com conversão automática para CAIXA ALTA em documentos oficiais.
+-   **Impressão Limpa (A4):** Regras de `@media print` dedicadas que ocultam menus, formulários e botões, formatando apenas a folha A4 perfeita para impressão ou PDF.
+-   **Mega Menu Categorizado:** Navegação full-width expansível projetada para escalar junto com o acervo de documentos.
+-   **Acessibilidade Universal (WCAG 2.1 AA):** Botões nativos de aumento/diminuição de fonte, alto contraste, navegação por teclado completa e semântica HTML5 compatível com leitores de tela.
 
 ## 🛡️ Nossos Pilares
 
-1. **Privacy-by-Design (Privacidade por Princípio):** O site não possui banco de dados, login ou cookies de rastreamento. Nenhum dado sensível do usuário trafega pela rede. O cidadão preenche os dados e o documento é gerado localmente no próprio aparelho (client-side).
-2. **Linguagem Simples:** Todos os documentos são acompanhados de explicações claras sobre "para que serve", "quem tem direito" e "onde entregar".
-3. **Arquitetura Leve (Jamstack):** Construído com HTML, CSS, JavaScript puro (Vanilla) e JSON estático. Carregamento ultrarrápido mesmo em conexões 3G, com custo zero de hospedagem.
+1.  **Privacy-by-Design (Privacidade por Princípio):** Sem banco de dados, login ou cookies de rastreamento. O preenchimento ocorre 100% no navegador do usuário (client-side). Seus dados nunca tocam um servidor.
+2.  **Linguagem Simples:** Cada documento vem acompanhado de orientações claras sobre "para que serve", "quem tem direito" e "onde entregar".
+3.  **Arquitetura Leve (Jamstack):** HTML, CSS e Vanilla JS puro. Carregamento ultrarrápido mesmo em 3G, custo zero de hospedagem e funcionamento offline após primeiro acesso.
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5:** Estrutura semântica.
-- **CSS3:** Design responsivo (Mobile-First), variáveis, CSS Grid, Flexbox e regras de impressão.
-- **JavaScript (Vanilla):** Manipulação de DOM, Regex para criação de formulários, Intersection Observer para animações e lógica de filtragem.
-- **JSON:** Banco de dados estático.
+| Camada | Tecnologia |
+| :--- | :--- |
+| **Frontend** | HTML5 Semântico, CSS3 (Grid/Flexbox/Variables), Vanilla JS |
+| **Dados** | JSON Estático (`acervo-minutas.json`) |
+| **Ícones** | SVG Inline (zero dependências externas) |
+| **Deploy** | GitHub Pages (Site Estático) |
+| **Acessibilidade** | ARIA Labels, Foco Visível, Leitor de Tela, Alto Contraste Nativo |
 
 ## 📁 Estrutura do Projeto
 
-O projeto segue o padrão de arquitetura atômica, separando responsabilidades por arquivo para facilitar a manutenção:
+O projeto segue arquitetura atômica, separando responsabilidades para facilitar manutenção e expansão do acervo:
 
 ```text
 ajuda-cidadao/
 │
-├── index.html                  # Página 1: Home e Busca Rápida
-├── biblioteca.html             # Página 2: Catálogo com Filtros
-├── documento.html              # Página 3: Formulário Inteligente e Impressão
-├── guia-protocolo.html         # Página 4: Manual de Como Protocolar
-├── sobre.html                  # Página 5: Manifesto Acadêmico e Privacidade
-├── Alfa.txt                    # Documentação mestre de continuidade do projeto
+├── index.html                  # Home e Busca Rápida
+├── biblioteca.html             # Catálogo com Filtros e Categorias
+├── documento.html              # Formulário Inteligente + Impressão A4
+├── guia-protocolo.html         # Manual de Como Protocolar
+├── sobre.html                  # Manifesto Acadêmico e Privacidade
+├── Alfa.txt                    # Documentação mestre de continuidade
 ├── README.md                   # Este arquivo
 │
 ├── /css
-│   ├── variaveis.css           # Tokens de cores e tipografia
+│   ├── variaveis.css           # Tokens de cores v1.3 (Cinza Gelo, Ardósia, Cereja)
 │   ├── base.css                # Reset e acessibilidade (.sr-only)
-│   ├── layout.css              # Estrutura de grid e header/footer
+│   ├── layout.css              # Grid responsivo e header mobile
 │   ├── componentes.css         # Botões, inputs, cards e Mega Menu
-│   ├── home.css                # Estilos da Home e animações
-│   ├── biblioteca.css          # Estilos do Catálogo
-│   ├── documento.css           # Layout do formulário e regras de impressão
-│   └── guia-sobre.css          # Estilos das páginas textuais
+│   ├── home.css                # Hero, animações e busca unificada
+│   ├── biblioteca.css          # Grid de cards e filtros
+│   ├── documento.css           # Layout formulário, folha A4 e @media print
+│   └── guia-sobre.css          # Cards institucionais e privacidade
 │
 ├── /js
-│   ├── app.js                  # Controle de acessibilidade (A+, A-, Contraste)
-│   ├── menu.js                 # Controle do Mega Menu e link ativo
-│   ├── home.js                 # Redirecionamento da busca
-│   ├── biblioteca.js           # Filtros e renderização do catálogo
-│   ├── mascaras.js             # Formatação de inputs em tempo real
-│   ├── documento.js            # Motor de preenchimento (Regex e injeção)
+│   ├── app.js                  # Acessibilidade (A+, A-, Contraste, PCD)
+│   ├── menu.js                 # Mega Menu e link ativo
+│   ├── home.js                 # Redirecionamento da busca unificada
+│   ├── biblioteca.js           # Filtros dinâmicos e renderização
+│   ├── mascaras.js             # Formatação e validação de inputs
+│   ├── documento.js            # Motor Regex de preenchimento dinâmico
 │   └── animacoes.js            # Scroll Reveal (Intersection Observer)
 │
 ├── /data
-│   └── acervo-minutas.json     # Base estática com o texto e metadados
+│   └── acervo-minutas.json     # Base estática: textos, metadados e orientações
 │
 └── /assets
-    ├── /icons                  # Logotipo e ícones
-    └── /modelos-pdf            # (Opcional) PDFs estáticos
+    ├── /icons                  # Logo, screenshots README e ícones SVG
+    └── /modelos-pdf            # (Futuro) PDFs estáticos de referência
